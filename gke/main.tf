@@ -3,6 +3,7 @@ resource "google_container_cluster" "this" {
   location = var.region
   project  = var.project_id
   resource_labels = var.additional_labels
+  deletion_protection = false
 
   # Use a separately managed node pool
   remove_default_node_pool = true
