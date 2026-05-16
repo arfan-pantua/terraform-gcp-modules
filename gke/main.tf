@@ -4,8 +4,6 @@ resource "google_container_cluster" "this" {
   project  = var.project_id
   resource_labels = var.additional_labels
   deletion_protection = false
-  disk_size_gb   = 10
-  disk_type      = "pd-standard"
 
   # Use a separately managed node pool
   remove_default_node_pool = true
@@ -90,6 +88,8 @@ resource "google_container_node_pool" "this" {
     preemptible  = lookup(each.value, "spot", true)
     machine_type = lookup(each.value, "machine_type", "e2-micro")
     image_type   = "COS_CONTAINERD"
+    disk_size_gb   = lookup(each.value, "disk_size_gb", 10)
+    disk_type      = lookup(each.value, "disk_type", "pd-standard")
 
     # Dynamic Labels
     labels = lookup(each.value, "labels", {})
