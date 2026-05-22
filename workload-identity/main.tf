@@ -4,14 +4,6 @@ resource "google_service_account" "workload" {
   project      = var.project_id
 }
 
-# Grant IAM roles to the GCP service account
-resource "google_project_iam_member" "workload_roles" {
-  for_each = toset(var.gcp_roles)
-
-  project = var.project_id
-  role    = each.value
-  member  = "serviceAccount:${google_service_account.workload.email}"
-}
 
 resource "google_storage_bucket_iam_member" "workload_storage" {
   # If var.bucket is not empty, count is 1. If it's empty, count is 0.
