@@ -29,3 +29,9 @@ variable "bucket" {
   type        = string
   default     = "" 
 }
+
+variable "secret_name" {
+  type        = string
+  default     = null
+  description = "The name or ID of the specific Google Secret Manager secret to grant access to."
+}

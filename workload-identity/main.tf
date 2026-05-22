@@ -22,6 +22,15 @@ resource "google_storage_bucket_iam_member" "workload_storage" {
   member = "serviceAccount:${google_service_account.workload.email}"
 }
 
+resource "google_secret_manager_secret_iam_member" "workload_secret" {
+  # If var.secret_name is not empty or null, create 1 resource instance.
+  count = var.secret_name != "" && var.secret_name != null ? 1 : 0
+
+  secret_id = var.secret_name
+  role      = "roles/secretmanager.secretAccessor"
+  member    = "serviceAccount:${google_service_account.workload.email}"
+}
+
 
 # Allow the Kubernetes service account to impersonate the GCP service account
 resource "google_service_account_iam_binding" "workload_identity" {
