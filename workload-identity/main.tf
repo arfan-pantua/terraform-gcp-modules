@@ -18,6 +18,7 @@ resource "google_secret_manager_secret_iam_member" "workload_secret" {
   # If var.secret_name is not empty or null, create 1 resource instance.
   count = var.secret_name != "" && var.secret_name != null ? 1 : 0
 
+  project   = var.project_id
   secret_id = var.secret_name
   role      = "roles/secretmanager.secretAccessor"
   member    = "serviceAccount:${google_service_account.workload.email}"
